@@ -15,6 +15,25 @@
 <h2>Stop the sound</h2>
     <button id="stop">Stop</button>
 
+<label for="note">Note :</label>
+  <input type="text" id="note" name="note"><br><br>
+  <button id="update">Update Input</button>
+
     <script type="module" src="./sound.js"></script>
+<h3>upload CSV file</h3>
+<h4>make a wireshark capture and export it as a CSV file (file -> export packet dissection -> CSV)</h4>
+
+<form>
+    <input type="file" id="csvFile" accept=".csv">
+    <button id="uploadCSV">Upload CSV</button>
+</form>
+
 </body>
 </html>
+<script>
+document.querySelector("#update").addEventListener("click", () => {
+    note = document.querySelector("#note").value;
+});
+</script>
+<script src="./parse_csv.js"></script>
+
