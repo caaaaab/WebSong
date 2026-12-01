@@ -23,10 +23,48 @@
 <h3>upload CSV file</h3>
 <h4>make a wireshark capture and export it as a CSV file (file -> export packet dissection -> CSV)</h4>
 
-<form>
-    <input type="file" id="csvFile" accept=".csv">
-    <button id="uploadCSV">Upload CSV</button>
-</form>
+ <form
+      id="csv-demo"
+      onsubmit="start('csv-demo');return false"
+      enctype="multipart/form-data"
+    >
+      <input id="file" type="file" accept=".csv" onchange="start('csv-demo')" />
+    </form>
+    <script>
+      const start = (id) => {
+        const formData = document.getElementById(id)
+        const data = {}
+        for (let i = formData.length; i--; ) {
+          if (formData[i].type === 'file') {
+            if (!formData[i].files.length) {
+              continue
+            }
+            data['file'] = formData[i].files[0]
+          }
+        }
+
+        const worker = new Worker('./parse_csv.js', { type: 'module' });
+        let datamap = new Map();
+
+        worker.onmessage = ({ data }) => {
+          if (data.error) {
+            console.error(data.error);
+            return;
+          }
+
+          datamap = new Map(data.datamap);
+          console.log(datamap.get('5'));
+        };
+        worker.onerror = function (e) {
+          console.error('Worker error', e)
+          throw e
+        }
+        worker.postMessage(data)
+      }
+
+
+    </script>
+    
 
 </body>
 </html>
@@ -35,5 +73,10 @@ document.querySelector("#update").addEventListener("click", () => {
     note = document.querySelector("#note").value;
 });
 </script>
-<script src="./parse_csv.js"></script>
+<!-- <script>
+    document.querySelector("#uploadCSV").addEventListener("click", () => {
+        const myworker = new Worker("./parse_csv.js");
+    });
+</script> -->
+<!-- <script src="./parse_csv.js" type="module"></script> -->
 
