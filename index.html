@@ -56,8 +56,8 @@
           console.log(datamap.get('5'));
         };
         worker.onerror = function (e) {
-          console.error('Worker error', e)
-          throw e
+          console.error('Worker error', e.message)
+          e.preventDefault();
         }
         worker.postMessage(data)
       }

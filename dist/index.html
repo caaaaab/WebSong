@@ -4,7 +4,7 @@
     
 
     <title>Run the js program</title>
-  <script type="module" crossorigin src="/music-tech-final-proj/assets/index-jzNtss6h.js"></script>
+  <script type="module" crossorigin src="/music-tech-final-proj/assets/index-Diagr_x_.js"></script>
 </head>
 <body>
 
@@ -18,6 +18,65 @@
 
 <label for="note">Note :</label>
   <input type="text" id="note" name="note"><br><br>
+  <button id="update">Update Input</button>
 
+<h3>upload CSV file</h3>
+<h4>make a wireshark capture and export it as a CSV file (file -> export packet dissection -> CSV)</h4>
+
+ <form
+      id="csv-demo"
+      onsubmit="start('csv-demo');return false"
+      enctype="multipart/form-data"
+    >
+      <input id="file" type="file" accept=".csv" onchange="start('csv-demo')" />
+    </form>
+    <script>
+      const start = (id) => {
+        const formData = document.getElementById(id)
+        const data = {}
+        for (let i = formData.length; i--; ) {
+          if (formData[i].type === 'file') {
+            if (!formData[i].files.length) {
+              continue
+            }
+            data['file'] = formData[i].files[0]
+          }
+        }
+
+        const worker = new Worker('./parse_csv.js', { type: 'module' });
+        let datamap = new Map();
+
+        worker.onmessage = ({ data }) => {
+          if (data.error) {
+            console.error(data.error);
+            return;
+          }
+
+          datamap = new Map(data.datamap);
+          console.log(datamap.get('5'));
+        };
+        worker.onerror = function (e) {
+          console.error('Worker error', e)
+          throw e
+        }
+        worker.postMessage(data)
+      }
+
+
+    </script>
+    
+
 </body>
 </html>
+<script>
+document.querySelector("#update").addEventListener("click", () => {
+    note = document.querySelector("#note").value;
+});
+</script>
+<!-- <script>
+    document.querySelector("#uploadCSV").addEventListener("click", () => {
+        const myworker = new Worker("./parse_csv.js");
+    });
+</script> -->
+<!-- <script src="./parse_csv.js" type="module"></script> -->
+
