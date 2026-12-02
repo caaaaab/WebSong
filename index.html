@@ -55,11 +55,11 @@
           datamap = new Map(data.datamap);
           console.log(datamap.get('5'));
         };
-        // worker.onerror = function (e) {
-        //   console.error('Worker error', e)
-        //   throw e
-        // }
-        // worker.postMessage(data)
+        worker.onerror = function (e) {
+          console.error('Worker error', e)
+          throw e
+        }
+        worker.postMessage(data)
       }
 
 
