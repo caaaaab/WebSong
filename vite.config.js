@@ -1,5 +1,5 @@
 import { defineConfig } from "vite";
-import CsvWorker from "./parse_csv.js";
+import CsvWorker from "./parse_csv.js?worker";
 
 const worker = new CsvWorker();
 
