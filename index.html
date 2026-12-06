@@ -17,11 +17,14 @@
 
 <label for="note">Note :</label>
   <input type="text" id="note" name="note"><br><br>
-  <button id="update">Update Input</button>
+  <button id="update">Update Note Value </button>
 
     <script type="module" src="./sound.js"></script>
 <h3>upload CSV file</h3>
-<h4>make a wireshark capture and export it as a CSV file (file -> export packet dissection -> CSV)</h4>
+<p>make a wireshark capture and export it as a CSV file </p>
+<p> once you've captured packets, go to  file -> export packet dissection -> CSV. </p>
+<p> then upload the CSV file here </p>
+
 
   <form
       id="csv-demo"
@@ -59,7 +62,7 @@
     </script>
       </form>
     
-<h5> Upload a CSV and it should have the 10th row printed in the console</h5>
+<p> when you input a CSV, the console will log the whole thing as a map </p>
 </html>
 <script>
 document.querySelector("#update").addEventListener("click", () => {
