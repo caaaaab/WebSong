@@ -1,6 +1,11 @@
 import parse from 'csv-rex/parse';
 
-self.onmessage = async ({ data: { file } }) => {
+self.onmessage = ({ data }) => {
+  if (data?.file) start(data.file);
+  else self.postMessage({ error: 'No file received' });
+};
+
+async function start(file) {  
   try {
     const rows = [];
     const errors = [];

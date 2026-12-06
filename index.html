@@ -23,49 +23,83 @@
 <h3>upload CSV file</h3>
 <h4>make a wireshark capture and export it as a CSV file (file -> export packet dissection -> CSV)</h4>
 
- <form
+  <form
       id="csv-demo"
       onsubmit="start('csv-demo');return false"
       enctype="multipart/form-data"
     >
-      <input id="file" type="file" accept=".csv" onchange="start('csv-demo')" />
-    </form>
-    <script>
-      const start = (id) => {
-        const formData = document.getElementById(id)
-        const data = {}
-        for (let i = formData.length; i--; ) {
-          if (formData[i].type === 'file') {
-            if (!formData[i].files.length) {
-              continue
-            }
-            data['file'] = formData[i].files[0]
-          }
-        }
+      <input id="file" type="file" accept=".csv">
 
-        const worker = new Worker('./parse_csv.js', { type: 'module' });
-        let datamap = new Map();
+<script type="module">
+  const input = document.getElementById("file");
 
-        worker.onmessage = ({ data }) => {
-          if (data.error) {
-            console.error(data.error);
-            return;
-          }
+  input.addEventListener("change", () => {
+    const file = input.files[0];
+    if (!file) return;
 
-          datamap = new Map(data.datamap);
-          console.log(datamap.get('5'));
-        };
-        worker.onerror = function (e) {
-          console.error('Worker error', e)
-          throw e;
-        }
-        worker.postMessage(data)
+    const worker = new Worker(
+      new URL("./parse_csv.js", import.meta.url),
+      { type: "module" }
+    );
+
+    worker.onmessage = ({ data }) => {
+      if (data.error) {
+        console.error(data.error);
+        return;
       }
+      const datamap = new Map(data.datamap);
+      console.log(datamap.get("10"));
+    };
+
+    worker.onerror = (error) => console.error("Worker error", error);
+    worker.postMessage({ file });
+  });
+// old code, no need
+      // const start = (id) => {
+      //   const formData = document.getElementById(id)
+      //   const data = {}
+      //   for (let i = formData.length; i--; ) {
+      //     if (formData[i].type === 'file') {
+      //       if (!formData[i].files.length) {
+      //         continue
+      //       }
+      //       data['file'] = formData[i].files[0]
+      //     }
+      //   }
+
+      //   for (let i = formData.length; i--; ) {
+      //     if (formData[i].type === 'file') {
+      //       if (!formData[i].files.length) {
+      //         continue
+      //       }
+      //       data['file'] = formData[i].files[0]
+      //     }
+      //   }
+
+      //   const parseworker = new Worker(new URL('parse_csv.js', import.meta.url),{ type: 'module' });
+      //   let datamap = new Map();
+
+      //   parseworker.onmessage = ({ data }) => {
+      //     if (data.error) {
+      //       console.error(data.error);
+      //       return;
+      //     }
+
+      //     datamap = new Map(data.datamap);
+      //     console.log(datamap.get('2'));
+      //   };
+      //   parseworker.onerror = function (e) {
+      //     console.error('Worker error', e)
+      //     throw e;
+      //   }
+      //   parseworker.postMessage(data)
+      // }
 
 
     </script>
+      </form>
     
-
+<h5> Upload a CSV and it theoretically should have the 10th row printed in the console</h5>
 </body>
 </html>
 <script>
@@ -79,4 +113,3 @@ document.querySelector("#update").addEventListener("click", () => {
     });
 </script> -->
 <!-- <script src="./parse_csv.js" type="module"></script> -->
-
