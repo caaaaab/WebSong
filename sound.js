@@ -26,5 +26,29 @@ document.querySelector("#play2").addEventListener("click", async function () {
 
 document.querySelector("#update").addEventListener("click", () => {
     note = document.querySelector("#note").value;
-})//get data from CSV
-//convert the first event into paramaters
+})
+
+
+// grab the map
+let csvMap;
+
+window.addEventListener("csv-map-ready", (event) => {
+  csvMap = event.detail;
+});
+
+//make a paramater based on the row 1 protocall
+document.querySelector("#playCSV").addEventListener("click", async function () {
+    if (!csvMap) {
+        console.error("CSV map is not ready yet.");
+        return;
+    }
+    const protocol = csvMap.get("1")?.Protocol; // get the protocol of row 1
+    if (protocol === "TCP") {
+        await Tone.start();
+        synth.triggerAttack("C1", now);
+    } else {
+        await Tone.start();
+        synth.triggerAttack("F#6", now);
+    }
+});
+

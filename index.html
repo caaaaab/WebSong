@@ -48,68 +48,25 @@
         return;
       }
       const datamap = new Map(data.datamap);
-      console.log(datamap.get("10"));
+      console.log(datamap);
+      window.dispatchEvent(new CustomEvent("csv-map-ready", { detail: datamap })
+      );
     };
 
     worker.onerror = (error) => console.error("Worker error", error);
     worker.postMessage({ file });
   });
-// old code, no need
-      // const start = (id) => {
-      //   const formData = document.getElementById(id)
-      //   const data = {}
-      //   for (let i = formData.length; i--; ) {
-      //     if (formData[i].type === 'file') {
-      //       if (!formData[i].files.length) {
-      //         continue
-      //       }
-      //       data['file'] = formData[i].files[0]
-      //     }
-      //   }
-
-      //   for (let i = formData.length; i--; ) {
-      //     if (formData[i].type === 'file') {
-      //       if (!formData[i].files.length) {
-      //         continue
-      //       }
-      //       data['file'] = formData[i].files[0]
-      //     }
-      //   }
-
-      //   const parseworker = new Worker(new URL('parse_csv.js', import.meta.url),{ type: 'module' });
-      //   let datamap = new Map();
-
-      //   parseworker.onmessage = ({ data }) => {
-      //     if (data.error) {
-      //       console.error(data.error);
-      //       return;
-      //     }
-
-      //     datamap = new Map(data.datamap);
-      //     console.log(datamap.get('2'));
-      //   };
-      //   parseworker.onerror = function (e) {
-      //     console.error('Worker error', e)
-      //     throw e;
-      //   }
-      //   parseworker.postMessage(data)
-      // }
-
-
     </script>
       </form>
     
-<h5> Upload a CSV and it theoretically should have the 10th row printed in the console</h5>
-</body>
+<h5> Upload a CSV and it should have the 10th row printed in the console</h5>
 </html>
 <script>
 document.querySelector("#update").addEventListener("click", () => {
     note = document.querySelector("#note").value;
 });
 </script>
-<!-- <script>
-    document.querySelector("#uploadCSV").addEventListener("click", () => {
-        const myworker = new Worker("./parse_csv.js");
-    });
-</script> -->
-<!-- <script src="./parse_csv.js" type="module"></script> -->
+<p> if the protocal on row 1 is TDP, it will play a C1 (low note) if not, it will play an F#6 (high note)</p>
+<p> the high note is pretty loud btw </p>
+<button id="playCSV">Play from CSV row 1 info</button>
+</body>
