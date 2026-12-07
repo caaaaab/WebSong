@@ -73,17 +73,17 @@ for (let i = 1; i < csvMap.size; i++) {
     let protocol1 = csvMap.get(step)?.Protocol; // get the protocol of row 1
     if (protocol1 === "TCP") {
         await Tone.start();
-        syntha.triggerAttackRelease(splitIp1[0], length1 / (1000 * (longvar)), time1 * longvar);
-        synthb.triggerAttackRelease(splitIp2[0], length1 / (1000 * (longvar)), time1 * longvar);
+        syntha.triggerAttackRelease(splitIp1[0], length1 / 1000, time1 * longvar);
+        synthb.triggerAttackRelease(splitIp2[0], length1 / 1000, time1 * longvar);
     }
     if (protocol1 === "UDP") {
         await Tone.start();
-        syntha.triggerAttackRelease(splitIp1[0], length1 / (1000 * (longvar)), time1 * longvar);
-        syntha.triggerAttackRelease(splitIp1[1], length1 / (1000 * (longvar)), time1 * longvar);
-        syntha.triggerAttackRelease(splitIp1[2], length1 / (1000 * (longvar)), time1 * longvar);
-        synthb.triggerAttackRelease(splitIp2[0], length1 / (1000 * (longvar)), time1 * longvar);
-        synthb.triggerAttackRelease(splitIp2[1], length1 / (1000 * (longvar)), time1 * longvar);
-        synthb.triggerAttackRelease(splitIp2[2], length1 / (1000 * (longvar)), time1 * longvar);
+        syntha.triggerAttackRelease(splitIp1[0], length1 / 1000, time1 * longvar);
+        syntha.triggerAttackRelease(splitIp1[1], length1 / 1000, time1 * longvar);
+        syntha.triggerAttackRelease(splitIp1[2], length1 / 1000, time1 * longvar);
+        synthb.triggerAttackRelease(splitIp2[0], length1 / 1000, time1 * longvar);
+        synthb.triggerAttackRelease(splitIp2[1], length1 / 1000, time1 * longvar);
+        synthb.triggerAttackRelease(splitIp2[2], length1 / 1000, time1 * longvar);
     }
     // } else {
     //     await Tone.start();
