@@ -1,15 +1,15 @@
 {
-  "name": "music-tech-final-proj",
+  "name": "WebSong",
   "version": "1.0.0",
   "description": "",
   "keywords": [],
-  "homepage": "https://github.com/caaaaab/music-tech-final-proj#readme",
+  "homepage": "https://github.com/caaaaab/WebSong#readme",
   "bugs": {
-    "url": "https://github.com/caaaaab/music-tech-final-proj/issues"
+    "url": "https://github.com/caaaaab/WebSong/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/caaaaab/music-tech-final-proj.git"
+    "url": "git+https://github.com/caaaaab/WebSong.git"
   },
   "license": "ISC",
   "author": "",

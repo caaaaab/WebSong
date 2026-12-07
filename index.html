@@ -3,27 +3,34 @@
 <head>
     
 
-    <title>Hello!</title>
+    <title>WebSong</title>
 </head>
 <body>
 
-<h1>sound</h1>
+<h1>WebSong, an Audio Representation of Network Traffic</h1>
+<p>This is a web program that takes network traffic you collect and converts it into sound.</p>
+<p>First, test the synthesizer: press play to hear a note, press stop to stop it.</p>
     <button id="play">Play</button>
 
-    <button id="play2">play higher</button>
-    
-<h2>Stop the sound</h2>
+    <!-- <button id="play2">play higher</button> -->
     <button id="stop">Stop</button>
-
+<h2></h2>
+<p> While the synth is stopped, you can write a note value in the box below (ex: C3, A1) then press the update button to play that note in the synth.</p>
 <label for="note">Note :</label>
   <input type="text" id="note" name="note"><br><br>
   <button id="update">Update Note Value </button>
+<p> btw it doesn't work when the synth is playing </p>
 
+<h2>Upload Your Web Traffic Data</h2>
+<p> To upload your web traffic data, use Wireshark to capture packets</p>
+  <p> <a href="wireshark-tutorial.html" target="_blank">Click here for more information on Wireshark</a> </p>
     <script type="module" src="./sound.js"></script>
-<h3>upload CSV file</h3>
+
+
+  <h2>Upload your CSV file</h2>
 <p>make a wireshark capture and export it as a CSV file </p>
-<p> once you've captured packets, go to  file -> export packet dissection -> CSV. </p>
-<p> then upload the CSV file here </p>
+<p> once you've captured packets, go to  file -> export packet dissection -> as CSV. </p>
+<p> then upload the CSV file here and click "Play Network Traffic" to hear your network traffic!</p>
 
 
   <form
@@ -62,14 +69,16 @@
     </script>
       </form>
     
-<p> when you input a CSV, the console will log the whole thing as a map </p>
-</html>
+
 <script>
 document.querySelector("#update").addEventListener("click", () => {
     note = document.querySelector("#note").value;
 });
 </script>
-<p> if the protocal on row 1 is TDP, it will play a C1 (low note) if not, it will play an F#6 (high note)</p>
-<p> the high note is pretty loud btw </p>
-<button id="playCSV">Play from CSV row 1 info</button>
+<button id="playCSV">Play Network Traffic</button>
+
+<p></p>
+<p></p>
+<p>Want to know more about how this works? <a href="how.html" target="_blank">Click Here!</a></p>
 </body>
+</HTML>
