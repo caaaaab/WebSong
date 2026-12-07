@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<HTML>
+<head>
+    <title>WebSong</title>  
+    </head>
+<body>
+    <h1>How it Works </h1>
+    <h2><a href="/index.html">Back to Home</a></h2>
+    <p> Websong takes your network traffic which is laid out as a CSV file and parses it with CSV-Rex into an array </p>
+    <p>This array is organized by row, with each row representing a single packet (a message send over the internet) and has columns for each type of data (time, source IP, destination IP, length, and notes about the message sent) </p>
+    <p>note that this type of export doesn't actually include packet information, just a note about its contents like "application data" or "standard query resoponse" but Wireshark can be used to capture more information</p>
+    <p>Then the program takes each packet and plays a sound based on its information</p>
+    <p>Each packet is played at the time it was captured. A packet captured 1 second into the run will be played 1 second into the audio.</p>
+    <p>For TCP packets, the program plays a note with the frequency of the first three digits of the source's IP adress with a normal oscilator and plays a note with the frequency of the first three digits of the destination IP with an FM synth. The length of the note is the length of the packet in milliseconds.</p>
+    <P>UDP packets are played similarly, but uses a synth that plays three notes with the frequencies of the 3 sections of the source IP with a normal oscillator, and plays 3 notes with the frequencies of the 3 sections of the destination IP with the FM synth. The length of the note is also the lenghth of the packet</P>
+    
+    <h2>MORE INFORMATION TO COME </h2>
+    <p>Real nerd? Want to see the source code? me too. <a href="https://github.com/caaaaab/WebSong">Check it out here.</a></p>
+</body>
+</HTML>
