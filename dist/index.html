@@ -3,81 +3,56 @@
 <head>
     
 
-    <title>Run the js program</title>
-  <script type="module" crossorigin src="/WebSong/assets/index-Diagr_x_.js"></script>
+    <title>WebSong</title>
+  <script type="module" crossorigin src="/WebSong/assets/main-YR7xWX67.js"></script>
 </head>
 <body>
 
-<h1>sound</h1>
+<h1>WebSong, an Audio Representation of Network Traffic</h1>
+<p>This is a web program that takes network traffic you collect and converts it into sound.</p>
+<p>First, test the synthesizer: press play to hear a note, press stop to stop it.</p>
     <button id="play">Play</button>
 
-    <button id="play2">play higher</button>
-    
-<h2>Stop the sound</h2>
+    <!-- <button id="play2">play higher</button> -->
     <button id="stop">Stop</button>
-
+<h2></h2>
+<p> While the synth is stopped, you can write a note value in the box below (ex: C3, A1) then press the update button to play that note in the synth.</p>
 <label for="note">Note :</label>
   <input type="text" id="note" name="note"><br><br>
-  <button id="update">Update Input</button>
+  <button id="update">Update Note Value</button>
+  
+<p> btw it doesn't work when the synth is playing </p>
+
+<h2>Upload Your Web Traffic Data</h2>
+<p> To upload your web traffic data, use Wireshark to capture packets</p>
+  <p> <a href="./wireshark-tutorial/" target="_blank">Click here for more information on Wireshark</a> </p>
 
 
-<h3>upload CSV file</h3>
-<h4>make a wireshark capture and export it as a CSV file (file -> export packet dissection -> CSV)</h4>
+  <h2>Upload your CSV file</h2>
+<p>make a wireshark capture and export it as a CSV file </p>
+<p> once you've captured packets, go to  file -> export packet dissection -> as CSV. </p>
+<p> then upload the CSV file here and click "Play Network Traffic" to hear your network traffic!</p>
 
- <form
+
+  <form
       id="csv-demo"
       onsubmit="start('csv-demo');return false"
       enctype="multipart/form-data"
     >
-      <input id="file" type="file" accept=".csv" onchange="start('csv-demo')" />
-    </form>
-    <script>
-      const start = (id) => {
-        const formData = document.getElementById(id)
-        const data = {}
-        for (let i = formData.length; i--; ) {
-          if (formData[i].type === 'file') {
-            if (!formData[i].files.length) {
-              continue
-            }
-            data['file'] = formData[i].files[0]
-          }
-        }
-
-        const worker = new Worker('./parse_csv.js', { type: 'module' });
-        let datamap = new Map();
-
-        worker.onmessage = ({ data }) => {
-          if (data.error) {
-            console.error(data.error);
-            return;
-          }
-
-          datamap = new Map(data.datamap);
-          console.log(datamap.get('5'));
-        };
-        worker.onerror = function (e) {
-          console.error('Worker error', e)
-          throw e
-        }
-        worker.postMessage(data)
-      }
-
-
-    </script>
+      <input id="file" type="file" accept=".csv">
+
+      </form>
     
 
-</body>
-</html>
 <script>
 document.querySelector("#update").addEventListener("click", () => {
     note = document.querySelector("#note").value;
 });
 </script>
-<!-- <script>
-    document.querySelector("#uploadCSV").addEventListener("click", () => {
-        const myworker = new Worker("./parse_csv.js");
-    });
-</script> -->
-<!-- <script src="./parse_csv.js" type="module"></script> -->
+<button id="playCSV">Play Network Traffic</button>
 
+<p></p>
+<p></p>
+<p>Want to know more about how this works? <a href="./how/" target="_blank">Click Here!</a></p>
+</body>
+</HTML>
