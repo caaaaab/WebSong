@@ -1,17 +1,20 @@
 <!DOCTYPE html>
+
 <HTML>
 <head>
-    
-
-    <title>WebSong</title>
-  <script type="module" crossorigin src="/WebSong/assets/main-YR7xWX67.js"></script>
+  <title>WebSong</title>
+
+  
+  <script type="module" crossorigin src="/WebSong/assets/main-MCku5BXU.js"></script>
+  <link rel="stylesheet" crossorigin href="/WebSong/assets/style-ColRzCL8.css">
 </head>
 <body>
-
 <h1>WebSong, an Audio Representation of Network Traffic</h1>
 <p>This is a web program that takes network traffic you collect and converts it into sound.</p>
 <p>First, test the synthesizer: press play to hear a note, press stop to stop it.</p>
-    <button id="play">Play</button>
+    <button id="play">Play</button> 
+    
+    <button id="samplePlay">play the sample</button>
 
     <!-- <button id="play2">play higher</button> -->
     <button id="stop">Stop</button>
@@ -21,12 +24,11 @@
   <input type="text" id="note" name="note"><br><br>
   <button id="update">Update Note Value</button>
   
-<p> btw it doesn't work when the synth is playing </p>
+<p> btw it might not work if the synth is playing </p>
 
 <h2>Upload Your Web Traffic Data</h2>
 <p> To upload your web traffic data, use Wireshark to capture packets</p>
-  <p> <a href="./wireshark-tutorial/" target="_blank">Click here for more information on Wireshark</a> </p>
-
+  <p> <a href="./wireshark-tutorial/" target="_blank">Click here for more information on Wireshark</a> </p>
 
 
   <h2>Upload your CSV file</h2>
@@ -41,8 +43,7 @@
       enctype="multipart/form-data"
     >
       <input id="file" type="file" accept=".csv">
-
-
+
       </form>
     
 
@@ -55,7 +56,12 @@ document.querySelector("#update").addEventListener("click", () => {
 
 <p></p>
 <p></p>
-  
+<p> update the spacing between notes: </p><input type="string" id="longvar" name="longvar"><br><br>
+  <button id="updateLongVar">Confirm</button>
+  <p>If the notes are way too crowded, put a number higher than 1. This multiplies the time variable by this value. making the notes a little more spaced apart. This will also make the overall noise last longer.</p>
+  <p>If sound doesn't play, reload the page.</p>
+
+
 <p>Want to know more about how this works? <a href="./how/" target="_blank">Click Here!</a></p>
 </body>
 </HTML>

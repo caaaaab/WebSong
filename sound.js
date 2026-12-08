@@ -6,16 +6,17 @@ function updateInput() {
     document.getElementById('note').value = 'updatedInput';
 }
 import { ToneAudioBuffer } from "tone";
-const buffer = new ToneAudioBuffer("./samples/A3.wav", () => {
+const a3Sample = new URL("./samples/A3.wav", import.meta.url).href;
+const c5Sample = new URL("./samples/samples_xylophone_C5.mp3", import.meta.url).href;
+const buffer = new ToneAudioBuffer(a3Sample, () => {
     console.log("loaded");
 });
 const sampsynth = new Tone.Sampler({
             urls:{
-                A3: "A3.wav",
-                C5: "samples_xylophone_C5.mp3",
+                A3: a3Sample,
+                C5: c5Sample,
             },
             release: 1,
-            baseUrl:"./"
 
     }).toDestination()
 
@@ -41,8 +42,10 @@ document.querySelector("#stop").addEventListener("click", async function () {
 document.querySelector("#update").addEventListener("click", () => {
     notes = document.querySelector("#note").value;
 })
-document.querySelector("#samplePlay").addEventListener("click", () => {
-        sampsynth.triggerAttackRelease(["A3", "C3", "E3"], "5", now);
+document.querySelector("#samplePlay").addEventListener("click", async () => {
+        await Tone.start();
+        await Tone.loaded();
+        sampsynth.triggerAttackRelease(["A3", "C5"], "5", Tone.now());
     });   
 //});
 // grab the map
