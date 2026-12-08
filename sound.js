@@ -5,6 +5,20 @@ var notes = "C4";
 function updateInput() {
     document.getElementById('note').value = 'updatedInput';
 }
+import { ToneAudioBuffer } from "tone";
+const buffer = new ToneAudioBuffer("./samples/A3.wav", () => {
+    console.log("loaded");
+});
+const sampsynth = new Tone.Sampler({
+            urls:{
+                A3: "A3.wav",
+                C5: "samples_xylophone_C5.mp3",
+            },
+            release: 1,
+            baseUrl:"./samples/"
+
+    }).toDestination()
+
 
 const now = Tone.now();
 document.querySelector("#play").addEventListener("click", async function () {
@@ -27,8 +41,10 @@ document.querySelector("#stop").addEventListener("click", async function () {
 document.querySelector("#update").addEventListener("click", () => {
     notes = document.querySelector("#note").value;
 })
-
-
+document.querySelector("#samplePlay").addEventListener("click", () => {
+        sampsynth.triggerAttackRelease(["A3", "C3", "E3"], "5", now);
+    });   
+//});
 // grab the map
 let csvMap;
 
@@ -47,16 +63,9 @@ document.querySelector("#updateLongVar").addEventListener("click", () => {
 const syntha = new Tone.PolySynth(Tone.Synth).toDestination();
 const synthb = new Tone.PolySynth(Tone.FMSynth).toDestination();
 
-const sampsynth = new Tone.Sampler({
-            urls:{
-            A3: "./C5.wav"
-            },
-        release: .01,
-    }).toDestination()
 
-Tone.loaded().then(() => {
-  	sampler.triggerAttackRelease(["Eb4", "G4", "Bb4"], 4);
-});  
+
+
 
 
 
@@ -109,7 +118,7 @@ for (let i = 1; i < csvMap.size; i++) {
     if (protocol1 === "QUIC") {
         await Tone.start()
         Tone.loaded().then(() => {
-            sampsynth.triggerAttackRelease(splitIp1[2], length1, time1 * longvar);
+            sampsynth.triggerAttackRelease(splitIp1[2], length1 / 10000, time1 * longvar);
 
 
     });
