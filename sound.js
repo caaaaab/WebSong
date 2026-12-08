@@ -15,7 +15,7 @@ const sampsynth = new Tone.Sampler({
                 C5: "samples_xylophone_C5.mp3",
             },
             release: 1,
-            baseUrl:"./samples/"
+            baseUrl:"./"
 
     }).toDestination()
 
