@@ -15,10 +15,11 @@
     
     <button id="samplePlay">play the sample</button>
 
+    <!-- <button id="testplay">test</button> -->
     <!-- <button id="play2">play higher</button> -->
     <button id="stop">Stop</button>
 <h2></h2>
-<p> While the synth is stopped, you can write a note value in the box below (ex: C3, A1) then press the update button to play that note in the synth.</p>
+<p> While the synth is stopped, you can write a note value in the box below (ex: C3, A1) then press the update button, then play, to play that note in the synth.</p>
 <label for="note">Note :</label>
   <input type="text" id="note" name="note"><br><br>
   <button id="update">Update Note Value</button>
@@ -42,14 +43,19 @@
       onsubmit="start('csv-demo');return false"
       enctype="multipart/form-data"
     >
-      <input id="file" type="file" accept=".csv">
+      <input id="file" type="file" accept=".csv"> 
 
 <script type="module">
   const input = document.getElementById("file");
+  
 
   input.addEventListener("change", () => {
     const file = input.files[0];
     if (!file) return;
+
+    console.log(file.name)
+    const name = file.name
+    document.getElementById('nameoffile').innerHTML = name
 
     const worker = new Worker(
       new URL("./parse_csv.js", import.meta.url),
@@ -79,6 +85,10 @@ document.querySelector("#update").addEventListener("click", () => {
     note = document.querySelector("#note").value;
 });
 </script>
+<div>
+<p>Selected File: </p> 
+<p id='nameoffile'></p> 
+</div>
 <button id="playCSV">Play Network Traffic</button>
 
 <p></p>
@@ -86,6 +96,7 @@ document.querySelector("#update").addEventListener("click", () => {
 <p> update the spacing between notes: </p><input type="string" id="longvar" name="longvar"><br><br>
   <button id="updateLongVar">Confirm</button>
   <p>If the notes are way too crowded, put a number higher than 1. This multiplies the time variable by this value. making the notes a little more spaced apart. This will also make the overall noise last longer.</p>
+  <!-- <p>Tip: if the console says "Max polyphony exceeded. Note dropped." This is another sign to increase the spacing.</p> -->
   <p>If sound doesn't play, reload the page.</p>
 
 

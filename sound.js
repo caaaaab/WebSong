@@ -20,8 +20,35 @@ const sampsynth = new Tone.Sampler({
 
     }).toDestination()
 
+const synthc = new Tone.PolySynth(Tone.AMSynth).toDestination();
+const synthd = new Tone.PolySynth(Tone.FMSynth).toDestination();
 
+const distortion = new Tone.Distortion(0.3).toDestination();
+
+
+const bitc = new Tone.BitCrusher(4).toDestination();
+synthc.connect(bitc);
+synthd.connect(distortion);
+
+const chorus = new Tone.Chorus(10, .1, .4).toDestination();
+synthd.connect(chorus);
+
+const synthe = new Tone.AMOscillator().toDestination();
+const gain = new Tone.Gain(-80, Tone.dbToGain).toDestination();
+synthe.connect(gain);
 const now = Tone.now();
+
+// document.querySelector("#testplay").addEventListener("click", async function () {
+//         await Tone.start();
+//         // trigger the attack immediately
+//         // synthc.triggerAttackRelease(notes, 4, Tone.now());
+
+        
+//         // for (let i = 0; i < 10; i++) {
+//         //     //runs 10 sounds
+//         //     synth.triggerAttackRelease(note, "8n", now + i * 0.5);
+//         //}
+//     });
 document.querySelector("#play").addEventListener("click", async function () {
         await Tone.start();
         // trigger the attack immediately
@@ -72,6 +99,7 @@ const synthb = new Tone.PolySynth(Tone.FMSynth).toDestination();
 
 
 
+
 //when the playcsv button is pressed start the audio function
 
 //for some reason you need to reload the page every time to play a new file.
@@ -83,7 +111,7 @@ document.querySelector("#playCSV").addEventListener("click", async function () {
     }
 console.log("CSV map is ready. Size:", csvMap.size);
 
-for (let i = 1; i < csvMap.size; i++) {
+for (let i = 1; i <= csvMap.size; i++) {
     let step = String(i);
     var time1 = csvMap.get(step)?.Time;
     // console.log("Time for row ", step, ":", time1);
@@ -100,36 +128,53 @@ for (let i = 1; i < csvMap.size; i++) {
     // console.log("IP for row ", step, ":", Ip2);
     let splitIp2 = Ip2.split(".")
     // console.log("IP for row ", step, ":", splitIp2[0]);
-
+    
     let protocol1 = csvMap.get(step)?.Protocol; // get the protocol of row 1
+   
+    // var pctinfo = csvMap.get(step)?.Info;
+    //console.log(protocol1)
     if (protocol1 === "TCP") {
         await Tone.start();
         syntha.triggerAttackRelease(splitIp1[2], length1 / 1000, time1 * longvar);
         synthb.triggerAttackRelease(splitIp2[2], length1 / 1000, time1 * longvar);
     }
-    if (protocol1 === "UDP") {
+
+    if (protocol1 === "DNS") {
         await Tone.start();
-        syntha.triggerAttackRelease(splitIp1[0], length1 / 1000, time1 * longvar);
-        syntha.triggerAttackRelease(splitIp1[1], length1 / 1000, time1 * longvar);
-        syntha.triggerAttackRelease(splitIp1[2], length1 / 1000, time1 * longvar);
-        synthb.triggerAttackRelease(splitIp2[0], length1 / 1000, time1 * longvar);
-        synthb.triggerAttackRelease(splitIp2[1], length1 / 1000, time1 * longvar);
-        synthb.triggerAttackRelease(splitIp2[2], length1 / 1000, time1 * longvar);
+        synthe.frequency.value = (splitIp1[1]);
+        synthe.start(time1 * longvar);
+        synthe.frequency.rampTo(splitIp2[1], length1/1000, time1 * longvar);
+        synthe.stop([time1 * longvar] + [length1/1000]);
+       
+
     }
 
-    //this sounds like shit, make this better
+    if (protocol1 === "UDP") {
+        await Tone.start();
+        synthc.triggerAttackRelease(splitIp1[0] * 2, length1 / 1000, time1 * longvar, .2);
+        // synthc.triggerAttackRelease(splitIp1[1] * 2, length1 / 1000, time1 * longvar, .2);
+        // synthc.triggerAttackRelease(splitIp1[2] * 2, length1 / 1000, time1 * longvar, .2);
+        synthc.triggerAttackRelease(splitIp1[3] * 2, length1 / 1000, time1 * longvar, .2);
+        synthd.triggerAttackRelease(splitIp2[0] * 3, length1 / 1000, time1 * longvar, .1);
+        // synthd.triggerAttackRelease(splitIp2[1] * 3, length1 / 1000, time1 * longvar, .1);
+        // synthd.triggerAttackRelease(splitIp2[2] * 3, length1 / 1000, time1 * longvar, .1);
+        synthd.triggerAttackRelease(splitIp2[3] * 3, length1 / 1000, time1 * longvar, .1);
+    }
+        //this sounds like shit, make this better
     if (protocol1 === "QUIC") {
         await Tone.start()
         Tone.loaded().then(() => {
-            sampsynth.triggerAttackRelease(splitIp1[2], length1 / 10000, time1 * longvar);
-
-
-    });
-    // } else {
-    //     await Tone.start();
-    //     syntha.triggerAttackRelease("F#6", length1 / 1000, time1);
+            sampsynth.triggerAttackRelease(splitIp1[3], length1 / 10000, time1 * longvar, .2);
+            // sampsynth.triggerAttackRelease(splitIp2[3] * 2, length1 / 10000, time1 * longvar);
+        
+        })
     }
 
     
+    // } else {
+    //     await Tone.start();
+    //     syntha.triggerAttackRelease("F#6", length1 / 1000, time1);
+   
+
 
 }})

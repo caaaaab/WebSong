@@ -43,4 +43,10 @@
     font-size: 15px;
 
   }
+
+  div {
+    display: flex;
+    gap: 5px;
+    justify-content: left;
+  }
   /* how do I make the filename white, this is bad, i cant read it */
