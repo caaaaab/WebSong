@@ -9,7 +9,7 @@ import { ToneAudioBuffer } from "tone";
 const a3Sample = new URL("./samples/A3.wav", import.meta.url).href;
 const c5Sample = new URL("./samples/samples_xylophone_C5.mp3", import.meta.url).href;
 const buffer = new ToneAudioBuffer(a3Sample, () => {
-    console.log("loaded");
+    console.log("Samples loaded");
 });
 const sampsynth = new Tone.Sampler({
             urls:{
@@ -77,27 +77,37 @@ document.querySelector("#samplePlay").addEventListener("click", async () => {
 //});
 // grab the map
 let csvMap;
+var longvar = 1; // variable to adjust the spacing of the notes
+
+let maxtime;
+let realmaxtime;
 
 window.addEventListener("csv-map-ready", (event) => {
   csvMap = event.detail;
+
+  //make maxtime variable for getting overall time of sound
+    maxtime = csvMap.get(String(csvMap.size))?.Time;
+    realmaxtime = maxtime * longvar;
 });
-var longvar = 1; // variable to adjust the spacing of the notes
+
+
+
+    
 
 document.querySelector("#updateLongVar").addEventListener("click", () => {
     longvar = document.querySelector("#longvar").value;
     if (longvar === "") {
         longvar = 1; //if some idiot (me) puts nothing in the box and presses confirm, sets value to 1
 }
-     console.log("Updated longvar to:", longvar);
-});
+     console.log("Updated note spacing to:", longvar);
+     console.log("The new total sound time is", realmaxtime, "seconds.");
+
+     //maxtime * longvar is real time of sound
+    
+
+    });
 const syntha = new Tone.PolySynth(Tone.Synth).toDestination();
 const synthb = new Tone.PolySynth(Tone.FMSynth).toDestination();
-
-
-
-
-
-
 
 
 //when the playcsv button is pressed start the audio function
@@ -109,7 +119,11 @@ document.querySelector("#playCSV").addEventListener("click", async function () {
         console.error("CSV map is not ready yet.");
         return;
     }
-console.log("CSV map is ready. Size:", csvMap.size);
+
+//log the size of CSV
+// console.log("CSV map is ready. Size:", csvMap.size);
+console.log("Playing sound from your CSV with", (csvMap.size), "rows. The length of the sound will be:", realmaxtime, "seconds.");
+
 
 for (let i = 1; i <= csvMap.size; i++) {
     let step = String(i);
