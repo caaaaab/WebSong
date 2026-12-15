@@ -13,7 +13,7 @@ const buffer = new ToneAudioBuffer(a3Sample, () => {
 });
 const sampsynth = new Tone.Sampler({
             urls:{
-                A3: a3Sample,
+                // A3: a3Sample,
                 C5: c5Sample,
             },
             release: 1,
@@ -72,7 +72,7 @@ document.querySelector("#update").addEventListener("click", () => {
 document.querySelector("#samplePlay").addEventListener("click", async () => {
         await Tone.start();
         await Tone.loaded();
-        sampsynth.triggerAttackRelease(["A3", "C5"], "5", Tone.now());
+        sampsynth.triggerAttackRelease(["A3", "C4", "E4"], "5", Tone.now());
     });   
 //});
 // grab the map
@@ -135,36 +135,34 @@ for (let i = 1; i <= csvMap.size; i++) {
     //console.log(protocol1)
     if (protocol1 === "TCP") {
         await Tone.start();
-        syntha.triggerAttackRelease(splitIp1[2], length1 / 1000, time1 * longvar);
-        synthb.triggerAttackRelease(splitIp2[2], length1 / 1000, time1 * longvar);
+        syntha.triggerAttackRelease(splitIp1[3], length1 / 1000, time1 * longvar);
+        synthb.triggerAttackRelease(splitIp2[3], length1 / 1000, time1 * longvar);
     }
 
     if (protocol1 === "DNS") {
         await Tone.start();
-        synthe.frequency.value = (splitIp1[1]);
+        synthe.frequency.value = (splitIp1[3]);
         synthe.start(time1 * longvar);
-        synthe.frequency.rampTo(splitIp2[1], length1/1000, time1 * longvar);
-        synthe.stop([time1 * longvar] + [length1/1000]);
-       
-
+        synthe.frequency.rampTo(splitIp2[3], length1/100, time1 * longvar);
+        synthe.stop([time1 * longvar] + [length1/100]);
     }
 
     if (protocol1 === "UDP") {
         await Tone.start();
-        synthc.triggerAttackRelease(splitIp1[0] * 2, length1 / 1000, time1 * longvar, .2);
+        synthc.triggerAttackRelease(splitIp1[0], length1 / 1000, time1 * longvar, .2);
         // synthc.triggerAttackRelease(splitIp1[1] * 2, length1 / 1000, time1 * longvar, .2);
         // synthc.triggerAttackRelease(splitIp1[2] * 2, length1 / 1000, time1 * longvar, .2);
         synthc.triggerAttackRelease(splitIp1[3] * 2, length1 / 1000, time1 * longvar, .2);
-        synthd.triggerAttackRelease(splitIp2[0] * 3, length1 / 1000, time1 * longvar, .1);
+        synthd.triggerAttackRelease(splitIp2[0], length1 / 1000, time1 * longvar, .1);
         // synthd.triggerAttackRelease(splitIp2[1] * 3, length1 / 1000, time1 * longvar, .1);
         // synthd.triggerAttackRelease(splitIp2[2] * 3, length1 / 1000, time1 * longvar, .1);
-        synthd.triggerAttackRelease(splitIp2[3] * 3, length1 / 1000, time1 * longvar, .1);
+        synthd.triggerAttackRelease(splitIp2[3] * 2, length1 / 1000, time1 * longvar, .1);
     }
         //this sounds like shit, make this better
     if (protocol1 === "QUIC") {
         await Tone.start()
         Tone.loaded().then(() => {
-            sampsynth.triggerAttackRelease(splitIp1[3], length1 / 10000, time1 * longvar, .2);
+            sampsynth.triggerAttackRelease(splitIp1[3] * 4, length1 / 10000, time1 * longvar, .2);
             // sampsynth.triggerAttackRelease(splitIp2[3] * 2, length1 / 10000, time1 * longvar);
         
         })
