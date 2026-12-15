@@ -9,14 +9,26 @@
 <body>
     <h1>How it Works </h1>
     <h2><a href="../">Back to Home</a></h2>
-    <p> Websong takes your network traffic which is laid out as a CSV file and parses it with CSV-Rex into an array </p>
-    <p>This array is organized by row, with each row representing a single packet (a message send over the internet) and has columns for each type of data (time, source IP, destination IP, length, and notes about the message sent) </p>
-    <p>note that this type of export doesn't actually include packet information, just a note about its contents like "application data" or "standard query resoponse" but Wireshark can be used to capture more information</p>
+    <p>On a network, information is sent between devices as packets. </p>
+    <p>These packets all have a protocol, identifying what type of information is being sent. Your computer already sees all of these packets on your network, so Wireshark just allows you to record all the packets being sent in a readable fashion. <a href="https://www.wireshark.org/about" target="_blank">learn more about Wireshark here.</a></p>
+    <p>WebSong takes a CSV file (an information table) containing the packets captured by Wireshark and uses CSV-Rex to parse it into an array.</p>
+    <!-- <p2>The CSV and array don't contain all of the packet info, often just an overview of what was sent.</p2> -->
+    <p>This array is organized by row, with each row representing a single packet and has columns for each type of data in the packet (time, source IP, destination IP, length, and notes about the message sent) </p>
+    <p>note that this type of export doesn't actually include all packet information, just a note about its contents like "application data" or "standard query resoponse" but Wireshark can be used to capture more information</p>
     <p>Then the program takes each packet and plays a sound based on its information</p>
     <p>Each packet is played at the time it was captured. A packet captured 1 second into the run will be played 1 second into the audio.</p>
-    <p>For TCP packets, the program plays a note with the frequency of the first three digits of the source's IP adress with a normal oscilator and plays a note with the frequency of the first three digits of the destination IP with an FM synth. The length of the note is the length of the packet in milliseconds.</p>
-    <P>UDP packets are played similarly, but uses a synth that plays three notes with the frequencies of the 3 sections of the source IP with a normal oscillator, and plays 3 notes with the frequencies of the 3 sections of the destination IP with the FM synth. The length of the note is also the lenghth of the packet</P>
-    
+    <p>The note time is multiplied by the note spacing value the user inputs. A higher value makes every note a bit later which is needed to make certian capture files sound like anything but pure noise.</p>
+    <br>
+    <h2>How are packets played?</h2>
+    <p>If the protocol is TCP, the synth plays 2 notes. A sine wave plays with the frequency of the last three digits of the source IP and an FM synth plays the last three digits of the destination IP. The length of the sound is the length of the packet in milliseconds.</p>
+    <p>UDP works similarly. An AM synth with a bit-crusher effect plays the first three digits of the source IP and the last three digits of the source IP but an octave up. An FM synth with distortion and chorus effects does the same for the destination IP. The length of the sound is also the length of the packet in milliseconds.</p>
+    <p>For DNS packets, an oscillator glides between two notes, starting at the frequency given by the last 3 digits of the source IP and going to the last three digits of the destination IP. The length of this glide as well as the length of the sound is the length of the packet divided by 100. I found that DNS packets are less common, so I was able to implement this longer tone to represent them.</p>
+    <p>For QUIC packets, a sample of a xylophone is played with the frequency of the last three digits of the source IP but two octaves up. Nothing from the destination IP is played as the sound got too busy when that was implemented. QUIC packets are often sent in huge amounts at once, so I had to make them a short sound that would make sense when played repeatedly.</p>
+  <p>I found that there is more variety in the range sounds when I used the last three digits rather than the first. Tone.js, which is what is used to play the sounds, has a limit on how many sounds can be played at once. This limit already is often reached, so there has to be a compromise on how many notes are played for each packet.</p>
+  
+    <!-- <p>For TCP packets, the program plays a note with the frequency of the first three digits of the source's IP adress with a normal oscilator and plays a note with the frequency of the first three digits of the destination IP with an FM synth. The length of the note is the length of the packet in milliseconds.</p>
+    <P>UDP packets are played similarly, but uses a synth that plays three notes with the frequencies of the 3 sections of the source IP with a normal oscillator, and plays 3 notes with the frequencies of the 3 sections of the destination IP with the FM synth. The length of the note is also the lenghth of the packet</P> -->
+    <br>
     <h2>MORE INFORMATION TO COME </h2>
     <p>Real nerd? Want to see the source code? me too. <a href="https://github.com/caaaaab/WebSong">Check it out here.</a></p>
 </body>
