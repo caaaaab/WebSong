@@ -98,7 +98,9 @@ document.querySelector("#updateLongVar").addEventListener("click", () => {
     longvar = document.querySelector("#longvar").value;
     if (longvar === "") {
         longvar = 1; //if some idiot (me) puts nothing in the box and presses confirm, sets value to 1
-}
+        
+    }
+    realmaxtime = maxtime*longvar
      console.log("Updated note spacing to:", longvar);
      console.log("The new total sound time is", realmaxtime, "seconds.");
 
