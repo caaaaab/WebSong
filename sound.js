@@ -34,7 +34,7 @@ const chorus = new Tone.Chorus(10, .1, .4).toDestination();
 synthd.connect(chorus);
 
 const synthe = new Tone.AMOscillator().toDestination();
-const gain = new Tone.Gain(-80, Tone.dbToGain).toDestination();
+const gain = new Tone.Gain(-.65, Tone.dbToGain()).toDestination();
 synthe.connect(gain);
 const now = Tone.now();
 
@@ -160,8 +160,17 @@ for (let i = 1; i <= csvMap.size; i++) {
         await Tone.start();
         synthe.frequency.value = (splitIp1[3]);
         synthe.start(time1 * longvar);
-        synthe.frequency.rampTo(splitIp2[3], length1/100, time1 * longvar);
-        synthe.stop([time1 * longvar] + [length1/100]);
+        synthe.frequency.rampTo(splitIp2[3], length1 / 50, time1 * longvar);
+       
+       //this has got to be some bullshit, but at least its my bullshit and im proud of it
+       //fr though there is no way this is the best way to do this. I love it though and it makes me laugh, which is what I need in this dire time of darkness (writing superlab report)
+        let truednstime;
+        truednstime = time1 * longvar
+        let truelength;
+        truelength = length1 / 50
+        let stoptime;
+        stoptime = truednstime + truelength
+        synthe.stop(stoptime);
     }
 
     if (protocol1 === "UDP") {
