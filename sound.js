@@ -165,11 +165,11 @@ for (let i = 1; i <= csvMap.size; i++) {
        //this has got to be some bullshit, but at least its my bullshit and im proud of it
        //fr though there is no way this is the best way to do this. I love it though and it makes me laugh, which is what I need in this dire time of darkness (writing superlab report)
         let truednstime;
-        truednstime = time1 * longvar
+        truednstime = time1 * longvar;
         let truelength;
-        truelength = length1 / 50
+        truelength = length1 / 50;
         let stoptime;
-        stoptime = truednstime + truelength
+        stoptime = truednstime + truelength;
         synthe.stop(stoptime);
     }
 

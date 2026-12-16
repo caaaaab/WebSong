@@ -37,7 +37,10 @@
     font-size: 15px;
     font-weight: bold;
   }
-
+p2 {
+  color: #e9ebdd;
+  font-size: 7px;
+}
   
   label {
     color: #e9ebdd;
