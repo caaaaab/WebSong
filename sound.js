@@ -147,6 +147,7 @@ for (let i = 1; i <= csvMap.size; i++) {
     
     let protocol1 = csvMap.get(step)?.Protocol; // get the protocol of row 1
    
+
     // var pctinfo = csvMap.get(step)?.Info;
     //console.log(protocol1)
     if (protocol1 === "TCP") {
