@@ -10,7 +10,8 @@
     <h1>How it Works </h1>
     <h2><a href="../">Back to Home</a></h2>
     <p>On a network, information is sent between devices as packets. </p>
-    <p>These packets all have a protocol, identifying what type of information is being sent. Your computer already sees all of these packets on your network, so Wireshark just allows you to record all the packets being sent in a readable fashion. <a href="https://www.wireshark.org/about" target="_blank">learn more about Wireshark here.</a></p>
+    <p>These packets all have a protocol, identifying what type of information is being sent. Your computer already sees all of these packets, so Wireshark just allows you to record all the packets being sent in a readable fashion. <a href="https://www.wireshark.org/about" target="_blank">learn more about Wireshark here.</a></p>
+    <p>Note. Wireshark generally only captures packets sent or recived by the device running Wireshark.</p>
     <p>WebSong takes a CSV file (an information table) containing the packets captured by Wireshark and uses CSV-Rex to parse it into an array.</p>
     <!-- <p2>The CSV and array don't contain all of the packet info, often just an overview of what was sent.</p2> -->
     <p>This array is organized by row, with each row representing a single packet and has columns for each type of data in the packet (time, source IP, destination IP, length, and notes about the message sent) </p>
